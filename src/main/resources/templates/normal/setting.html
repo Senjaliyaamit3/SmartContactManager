@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://thymeleaf.org"
+      th:replace="normal/base::layout(~{::section})">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Account Settings</title>
+</head>
+
+<body>
+<section>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4 class="mb-0">Account Settings</h4>
+                        <small>Update your username or password</small>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <form th:action="@{/user/update-settings}" method="post">
+
+                            <!-- Username -->
+                            <div class="form-group mb-3">
+                                <label for="username" class="font-weight-bold">
+                                    Username
+                                </label>
+                                <input th:value="${user.email}" 
+                                type="text"
+                                       id="email"
+                                       name="email"
+                                       class="form-control"
+                                       placeholder="Enter new username"
+                                       required>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="form-group mb-4">
+                                <label for="password" class="font-weight-bold">
+                                    New Password
+                                </label>
+                                <input type="password"
+                                       name="password"
+                                       class="form-control"
+                                       placeholder="Enter new password"
+                                       required>
+                            </div>
+
+                            <!-- Button -->
+                            <button type="submit"
+                                    class="btn btn-success btn-block text-uppercase">
+                                Update Details
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
